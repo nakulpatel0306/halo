@@ -156,3 +156,7 @@ Run the tests with `./scripts/test.sh`.
 
 Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add
 a Claude action, an app ring or a file format.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
