@@ -40,7 +40,8 @@ public struct RingGeometry: Sendable {
     /// two short lines and the band is thick enough for icon plus text.
     public static func fittingDiameter(count: Int, preferred: Double, labelScale: Double = 1) -> Double {
         let minLabel = 66 * labelScale
-        let minBand = 54 * labelScale
+        // An icon tile plus two lines of label, with the slices' inset either side
+        let minBand = 72 * labelScale
         var outer = max(preferred / 2 - margin, minBand / (1 - innerRatio))
         if count > 2 {
             let mid = (minLabel + 8) / (2 * sin(.pi / Double(count)))

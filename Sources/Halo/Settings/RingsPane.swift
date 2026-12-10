@@ -225,7 +225,8 @@ private struct EditorRing: View {
 
     @ViewBuilder private func slotLabel(_ index: Int, appearance: Appearance, width: Double) -> some View {
         if index < ids.count, let info = model.settings.info(ids[index]) {
-            SliceLabel(item: RingItem(info), highlighted: dropIndex == index, appearance: appearance, width: width)
+            SliceLabel(item: RingItem(info), highlighted: dropIndex == index, appearance: appearance, width: width,
+                       tint: appearance.colorfulIcons ? RingPalette.tint(index, of: ids.count) : nil)
                 .padding(6)
                 .contentShape(Rectangle())
                 .onHover { hovered = $0 ? index : (hovered == index ? nil : hovered) }

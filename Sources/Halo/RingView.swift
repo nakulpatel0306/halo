@@ -19,7 +19,7 @@ struct RingView: View {
             ZStack {
                 Donut(thickness: outer - inner + 4)
                     .fill(appearance.backdrop, style: FillStyle(eoFill: true))
-                    .overlay(Circle().stroke(.primary.opacity(0.12), lineWidth: 0.5))
+                    .overlay(rim(count: count))
                     .frame(width: outer * 2, height: outer * 2)
                     .shadow(color: .black.opacity(0.25), radius: 20, y: 10)
 
@@ -32,6 +32,8 @@ struct RingView: View {
                             .fill(appearance.accent.color.gradient)
                             .overlay(sector.stroke(appearance.accent.color.gradient, style: StrokeStyle(lineWidth: 6, lineJoin: .round)))
                             .shadow(color: appearance.accent.color.opacity(0.5), radius: 8)
+                    } else if appearance.colorfulIcons {
+                        sector.fill(RingPalette.tint(index, of: count).opacity(0.09))
                     } else {
                         sector.fill(.primary.opacity(0.035))
                     }
@@ -40,7 +42,8 @@ struct RingView: View {
                 ForEach(Array(state.items.enumerated()), id: \.element.id) { index, item in
                     let angle = Double(index) * slice
                     let radius = (inner + outer) / 2
-                    SliceLabel(item: item, highlighted: state.hovered == index, appearance: appearance, width: labelWidth)
+                    SliceLabel(item: item, highlighted: state.hovered == index, appearance: appearance, width: labelWidth,
+                               tint: appearance.colorfulIcons ? RingPalette.tint(index, of: count) : nil)
                         .position(x: size / 2 + radius * sin(angle), y: size / 2 - radius * cos(angle))
                 }
 
@@ -57,16 +60,31 @@ struct RingView: View {
         .opacity(state.visible ? 1 : 0)
     }
 
+    /// A thin spectrum around the outer edge when slices are coloured, the
+    /// halo the app is named for; a plain hairline otherwise.
+    @ViewBuilder private func rim(count: Int) -> some View {
+        if appearance.colorfulIcons {
+            Circle().strokeBorder(RingPalette.rim(count: count), lineWidth: 1.5).opacity(0.7)
+        } else {
+            Circle().stroke(.primary.opacity(0.12), lineWidth: 0.5)
+        }
+    }
+
     /// The hovered action's name; otherwise what the ring acts on, or a way back
     /// out of a sub-ring.
     @ViewBuilder private var centerContent: some View {
         let scale = appearance.labelScale
         if let hovered = state.hovered, hovered < state.items.count {
-            Text(state.items[hovered].title)
-                .font(.system(size: 12.5 * scale, weight: .bold, design: .rounded))
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
+            let item = state.items[hovered]
+            VStack(spacing: 6 * scale) {
+                ActionChip(symbol: item.symbol, tint: appearance.colorfulIcons ? RingPalette.tint(hovered, of: state.items.count) : nil,
+                           highlighted: false, size: 34 * scale)
+                Text(item.title)
+                    .font(.system(size: 12.5 * scale, weight: .bold, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.6)
+            }
         } else if state.inFolder {
             VStack(spacing: 2) {
                 Image(systemName: "chevron.backward.circle.fill")

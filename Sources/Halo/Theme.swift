@@ -52,6 +52,64 @@ struct RingItem: Identifiable, Equatable {
     }
 }
 
+/// Colours for an open ring: each slice takes the next hue around the wheel,
+/// starting from blue at 12 o'clock, so a ring of one kind of action (the Text
+/// ring is all Claude) still reads as a ring of different things.
+enum RingPalette {
+    static func tint(_ index: Int, of count: Int) -> Color {
+        let hue = (0.58 + Double(index) / Double(max(count, 1))).truncatingRemainder(dividingBy: 1)
+        // Yellows and limes are far lighter than blues at the same brightness, so they
+        // dip toward 0.2 to keep a white icon readable on them
+        let dip = max(0, 1 - abs(hue - 0.2) / 0.14)
+        return Color(hue: hue, saturation: 0.62 + 0.15 * dip, brightness: 0.93 - 0.2 * dip)
+    }
+
+    /// The same wheel as a gradient, for the ring's rim.
+    static func rim(count: Int) -> AngularGradient {
+        let stops = max(count, 6)
+        let colors = (0...stops).map { tint($0 % stops, of: stops) }
+        // Angular gradients start at 3 o'clock; the slices start at 12.
+        return AngularGradient(colors: colors, center: .center, angle: .degrees(-90))
+    }
+}
+
+/// An action's icon on a small rounded tile, the way the Rings library shows it.
+struct ActionChip: View {
+    let symbol: String
+    let tint: Color?
+    let highlighted: Bool
+    let size: Double
+
+    var body: some View {
+        Image(systemName: symbol)
+            // Hierarchical layers fade to near nothing in white on a coloured tile
+            .symbolRenderingMode(tint == nil ? .hierarchical : .monochrome)
+            .font(.system(size: size * 0.5, weight: .semibold))
+            .foregroundStyle(glyph)
+            .frame(width: size, height: size)
+            .background(tile, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .shadow(color: (tint ?? .black).opacity(highlighted || tint == nil ? 0 : 0.35), radius: 4, y: 2)
+    }
+
+    private var glyph: AnyShapeStyle {
+        switch (tint, highlighted) {
+        case let (tint?, true): AnyShapeStyle(tint)
+        case (_?, false): AnyShapeStyle(.white)
+        case (nil, true): AnyShapeStyle(.white)
+        case (nil, false): AnyShapeStyle(.primary.opacity(0.85))
+        }
+    }
+
+    private var tile: AnyShapeStyle {
+        switch (tint, highlighted) {
+        case (_?, true): AnyShapeStyle(.white)
+        case let (tint?, false): AnyShapeStyle(tint.gradient)
+        case (nil, true): AnyShapeStyle(.white.opacity(0.22))
+        case (nil, false): AnyShapeStyle(.primary.opacity(0.08))
+        }
+    }
+}
+
 /// Icon and name for one slice, sized to the room the slice actually has so
 /// names wrap or shrink instead of being cut off.
 struct SliceLabel: View {
@@ -59,21 +117,20 @@ struct SliceLabel: View {
     let highlighted: Bool
     let appearance: Appearance
     let width: Double
+    /// The slice's colour, or nil when colourful icons are off.
+    let tint: Color?
 
     var body: some View {
         let scale = appearance.labelScale
-        VStack(spacing: 3 * scale) {
-            Image(systemName: item.symbol)
-                .symbolRenderingMode(.hierarchical)
-                .font(.system(size: 18 * scale, weight: .semibold))
-                .frame(height: 21 * scale)
-                .foregroundStyle(iconStyle)
+        VStack(spacing: 4 * scale) {
+            ActionChip(symbol: item.symbol, tint: tint, highlighted: highlighted, size: 30 * scale)
                 .overlay(alignment: .topTrailing) {
                     if item.isFolder {
                         Image(systemName: "ellipsis.circle.fill")
-                            .font(.system(size: 8 * scale, weight: .bold))
-                            .foregroundStyle(highlighted ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
-                            .offset(x: 9 * scale, y: -3 * scale)
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, .black.opacity(0.55))
+                            .font(.system(size: 10 * scale, weight: .bold))
+                            .offset(x: 4 * scale, y: -4 * scale)
                     }
                 }
             if appearance.showLabels {
@@ -88,12 +145,12 @@ struct SliceLabel: View {
             }
         }
         .frame(width: max(width, 40))
+        // Room for two lines, pinned to the top and nudged down so a one-line label
+        // stays centred: a name that wraps then hangs lower instead of lifting its
+        // icon off the circle the other icons sit on.
+        .frame(height: appearance.showLabels ? 60 * scale : nil, alignment: .top)
+        .offset(y: appearance.showLabels ? 6.5 * scale : 0)
         .scaleEffect(highlighted ? 1.07 : 1)
-    }
-
-    private var iconStyle: AnyShapeStyle {
-        if highlighted { return AnyShapeStyle(.white) }
-        return appearance.colorfulIcons ? AnyShapeStyle(item.category.color) : AnyShapeStyle(.primary.opacity(0.85))
     }
 }
 

@@ -41,7 +41,7 @@ struct AppearancePane: View {
                 }
                 Divided()
                 ToggleRow(symbol: "swatchpalette.fill", tint: .orange, title: "Colorful icons",
-                          detail: "Tint icons by kind: Claude, image, convert and so on.", isOn: appearance.colorfulIcons)
+                          detail: "Give each slice its own colour, all the way around the ring.", isOn: appearance.colorfulIcons)
                 Divided()
                 ChoiceRow(symbol: "circle.lefthalf.filled", tint: .gray, title: "Theme",
                           selection: appearance.theme, options: RingTheme.allCases.map { ($0, $0.title) })
