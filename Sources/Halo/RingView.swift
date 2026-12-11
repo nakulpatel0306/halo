@@ -80,7 +80,8 @@ struct RingView: View {
                 ActionChip(symbol: item.symbol, tint: appearance.colorfulIcons ? RingPalette.tint(hovered, of: state.items.count) : nil,
                            highlighted: false, size: 34 * scale)
                 Text(item.title)
-                    .font(.system(size: 12.5 * scale, weight: .bold, design: .rounded))
+                    .font(.system(size: 12.5 * scale, weight: .bold))
+                    .tracking(-0.2 * scale)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.6)
@@ -91,13 +92,13 @@ struct RingView: View {
                     .font(.system(size: 16 * scale))
                     .foregroundStyle(.secondary)
                 Text(state.caption)
-                    .font(.system(size: 11 * scale, weight: .semibold, design: .rounded))
+                    .font(.system(size: 11 * scale, weight: .semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
             }
         } else if appearance.showCaption {
             Text(state.caption)
-                .font(.system(size: 11 * scale, weight: .medium, design: .rounded))
+                .font(.system(size: 11 * scale, weight: .medium))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)

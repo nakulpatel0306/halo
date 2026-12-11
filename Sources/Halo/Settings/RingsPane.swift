@@ -35,7 +35,7 @@ struct RingsPane: View {
         return VStack(spacing: 8) {
             HStack {
                 Text("\(count) of \(HaloSettings.maxSlots) slots")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .font(.system(size: 12, weight: .semibold))
                 Spacer()
                 if count > 0 {
                     Button("Clear") { model.settings.setRing([], for: target) }
@@ -112,7 +112,7 @@ private struct RingPicker: View {
     private func chip(_ target: RingTarget, title: String, symbol: String) -> some View {
         let on = selection.ring == target
         return Label(title, systemImage: symbol)
-            .font(.system(size: 12, weight: .semibold, design: .rounded))
+            .font(.system(size: 12, weight: .semibold))
             .padding(.horizontal, 11)
             .padding(.vertical, 6)
             .foregroundStyle(on ? AnyShapeStyle(.white) : AnyShapeStyle(.primary.opacity(0.8)))
@@ -208,7 +208,7 @@ private struct EditorRing: View {
                     .font(.system(size: 18))
                     .foregroundStyle(.secondary)
                 Text(dropIndex == nil ? "Drag tools here" : "Drop to place")
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.secondary)
             }
             .frame(width: (inner - 6) * 2, height: (inner - 6) * 2)
@@ -332,7 +332,7 @@ private struct Library: View {
         let inRing = Set(model.settings.ring(target))
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("Library").font(.system(size: 15, weight: .bold, design: .rounded))
+                Text("Library").font(.system(size: 15, weight: .bold))
                 Text("\(actions.count)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 Spacer()
                 TextField("Search tools", text: $query)
@@ -387,7 +387,7 @@ private struct Library: View {
     private func filter(_ value: ActionCategory?, title: String, color: Color) -> some View {
         let on = category == value
         return Text(title)
-            .font(.system(size: 11.5, weight: .semibold, design: .rounded))
+            .font(.system(size: 11.5, weight: .semibold))
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
             .foregroundStyle(on ? AnyShapeStyle(.white) : AnyShapeStyle(color))

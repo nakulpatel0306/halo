@@ -147,7 +147,7 @@ private struct Sidebar: View {
                 HaloMark(accent: model.settings.appearance.accent.color)
                     .frame(width: 34, height: 34)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Halo").font(.system(size: 17, weight: .bold, design: .rounded))
+                    Text("Halo").font(.system(size: 17, weight: .bold))
                     Text("Hold \(model.settings.shortcut.display)")
                         .font(.caption)
                         .foregroundStyle(.secondary)

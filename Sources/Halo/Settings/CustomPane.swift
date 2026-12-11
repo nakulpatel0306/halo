@@ -101,7 +101,7 @@ private struct CustomEditor: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(isNew ? "New \(action.kind.title)" : "Edit \(action.kind.title)")
-                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .font(.system(size: 18, weight: .bold))
 
             TextField("Name (short, it goes in a slice)", text: $action.title)
                 .textFieldStyle(.roundedBorder)
@@ -226,7 +226,7 @@ private struct KeyRecorder: View {
             recording ? stop() : start()
         } label: {
             Text(recording ? "Press a shortcut…" : combo.display)
-                .font(.system(.body, design: .rounded).weight(.semibold))
+                .font(.system(.body).weight(.semibold))
                 .frame(minWidth: 140)
         }
         .buttonStyle(.bordered)

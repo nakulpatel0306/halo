@@ -59,7 +59,7 @@ private struct ProfileCard: View {
             HStack(spacing: 10) {
                 AppIcons(bundleIDs: profile.apps, fallback: profile.symbol)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(profile.name).font(.system(size: 14, weight: .semibold, design: .rounded))
+                    Text(profile.name).font(.system(size: 14, weight: .semibold))
                     Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer()

@@ -16,7 +16,7 @@ struct PaneHeader: View {
                 .shadow(color: pane.tint.opacity(0.45), radius: 10, y: 4)
             VStack(alignment: .leading, spacing: 2) {
                 Text(pane.title)
-                    .font(.system(size: 24, weight: .bold, design: .rounded))
+                    .font(.system(size: 24, weight: .bold))
                 Text(pane.subtitle)
                     .font(.callout)
                     .foregroundStyle(.secondary)
@@ -37,7 +37,7 @@ struct Card<Content: View>: View {
         VStack(alignment: .leading, spacing: 8) {
             if let title {
                 Text(title.uppercased())
-                    .font(.system(size: 10.5, weight: .bold, design: .rounded))
+                    .font(.system(size: 10.5, weight: .bold))
                     .tracking(0.8)
                     .foregroundStyle(.secondary)
                     .padding(.leading, 4)
@@ -122,7 +122,7 @@ struct SliderRow: View {
         VStack(spacing: 2) {
             Row(symbol: symbol, tint: tint, title: title, detail: detail) {
                 Text(format(value))
-                    .font(.system(size: 11.5, weight: .semibold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 11.5, weight: .semibold).monospacedDigit())
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(tint.opacity(0.14), in: Capsule())
@@ -165,7 +165,7 @@ struct Chips<Value: Hashable>: View {
             ForEach(options, id: \.0) { value, label in
                 let on = selection == value
                 Text(label)
-                    .font(.system(size: 11.5, weight: .semibold, design: .rounded))
+                    .font(.system(size: 11.5, weight: .semibold))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .foregroundStyle(on ? AnyShapeStyle(.white) : AnyShapeStyle(.primary.opacity(0.75)))

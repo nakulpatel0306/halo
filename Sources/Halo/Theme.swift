@@ -135,7 +135,8 @@ struct SliceLabel: View {
                 }
             if appearance.showLabels {
                 Text(item.title)
-                    .font(.system(size: 10.5 * scale, weight: .semibold, design: .rounded))
+                    .font(.system(size: 10.5 * scale, weight: .semibold))
+                    .tracking(-0.2 * scale)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
