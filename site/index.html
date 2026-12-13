@@ -13,357 +13,635 @@
   <meta property="og:url" content="https://nakulpatel0306.github.io/halo/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b0c10">
+  <meta name="theme-color" content="#fbfbfa">
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
   <link rel="icon" href="media/favicon.png" type="image/png">
+  <link rel="preload" as="image" href="media/rings/text-0.webp" type="image/webp">
   <style>
     :root {
-      --ink: #0b0c10;
-      --raised: #1b1e26;
-      --text: #f2f2f3;
-      --muted: #9a9aa2;
-      --line: rgba(255, 255, 255, .09);
-      --blue: #0a84ff;
-      --clay: #d97857;
-      --teal: #30b0c7;
-      --cyan: #64d2ff;
-      --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      --page: #fbfbfa;
+      --tile: #f3f2f0;
+      --tile-edge: #e9e7e4;
+      --rule: #ebeae8;
+      --ink: #000;
+      --body: #2b2b2b;
+      --muted: #74716d;
+      --white: #fff;
+      --blue: #2f6bff;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      --frame: min(1176px, calc(100% - 32px));
+      /* Film grain laid over the gradient tiles */
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--ink); color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    html { background: var(--page); overflow-x: clip; scroll-padding-top: 72px; }
+    body { margin: 0; color: var(--ink); font: 16px/1.5 var(--sans); letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
     img, video { display: block; max-width: 100%; }
-    h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.022em; line-height: 1.05; }
-    p { margin: 0; }
-    button { font: inherit; color: inherit; }
-    .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
-    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-weight: 400; letter-spacing: -0.025em; text-wrap: balance; }
+    h3 { font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+    p { text-wrap: pretty; }
+    button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
 
-    /* One dark base throughout; each section is set apart by its own accent glow, taken from Halo's category colours */
-    section { padding: 104px 0; }
-    /* The glow sits inside the section and fades out before either edge, so neighbouring tints never meet in a seam */
-    .tint { --accent: 123, 108, 246; background: radial-gradient(65% 42% at 50% 46%, rgba(var(--accent), .15), transparent 100%), var(--ink); }
-    .tint.blue { --accent: 10, 132, 255; }
-    .tint.teal { --accent: 48, 176, 199; }
-    .tint.pink { --accent: 255, 111, 181; }
-    .tint.green { --accent: 48, 209, 88; }
-    .tint.clay { --accent: 217, 120, 87; }
-    .tint.indigo { --accent: 94, 92, 230; }
-    .head { max-width: 660px; margin-bottom: 48px; }
-    .head h2 { font-size: clamp(34px, 4.4vw, 54px); }
-    .head p { margin-top: 16px; color: var(--muted); font-size: 18.5px; }
-    .center { text-align: center; margin-inline: auto; }
+    /* The page sits inside a frame of two hairlines that run its full height */
+    .frame { width: var(--frame); margin-inline: auto; }
+    body::before { content: ''; position: fixed; z-index: 0; top: 0; bottom: 0; left: 50%; width: var(--frame); translate: -50% 0; border-inline: 1px solid var(--rule); pointer-events: none; }
+    main > section, footer, .cta-band { position: relative; border-top: 1px solid var(--rule); }
+    .pad { padding-inline: 32px; }
+    @media (max-width: 700px) { .pad { padding-inline: 16px; } }
 
-    /* Glass: a light rim that catches at the top-left, a top highlight, and a sheen that follows the pointer */
-    .glass { position: relative; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 22px 44px -26px rgba(0, 0, 0, .8); }
-    .glass::before, .shot::before { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(140deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .2)), rgba(255, 255, 255, .08); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-    .glass::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .08), transparent 62%); opacity: 0; transition: opacity .3s; }
-    .glass:hover::after { opacity: 1; }
-
+    .pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background .2s, box-shadow .2s; }
+    .pill.dark { background: var(--ink); color: var(--white); }
+    .pill.dark:hover { background: #333; }
+    .pill.light { background: var(--white); box-shadow: inset 0 0 0 1px var(--tile-edge), 0 1px 2px rgba(0, 0, 0, .05); }
+    .pill.light:hover { box-shadow: inset 0 0 0 1px #d6d3cf, 0 1px 2px rgba(0, 0, 0, .06); }
+    .pill.small { height: 36px; padding: 0 15px; font-size: 15px; }
 
     /* Nav */
-    .nav { position: sticky; top: 12px; z-index: 20; width: min(1180px, 100% - 24px); margin: 12px auto 0; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)), rgba(16, 17, 23, .6); backdrop-filter: saturate(170%) blur(22px); -webkit-backdrop-filter: saturate(170%) blur(22px); }
-    .nav .wrap { display: flex; align-items: center; width: auto; height: 56px; gap: 28px; padding: 0 11px 0 18px; }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-    .brand img { width: 34px; height: 34px; }
-    .nav nav { display: flex; align-items: center; gap: 26px; margin-left: auto; font-size: 14px; line-height: 1; }
-    .nav nav a { color: #a1a1aa; text-decoration: none; }
-    .nav nav a:hover { color: var(--text); }
-    .nav nav a.get { color: #fff; background: linear-gradient(180deg, #2b95ff, #0a7cf5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); padding: 10px 16px; border-radius: 999px; font-weight: 500; }
-    /* The pill is set apart by its blur alone; a rim here read as a white outline */
-    .nav.glass { box-shadow: 0 12px 32px -18px rgba(0, 0, 0, .8); }
-    .nav.glass::before { content: none; }
-    @media (max-width: 720px) { .nav nav a:not(.get) { display: none; } }
+    .nav { position: sticky; top: 0; z-index: 30; background: rgba(251, 251, 250, .86); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); transition: box-shadow .2s; }
+    .nav.scrolled { box-shadow: 0 1px 0 var(--rule); }
+    .nav .frame { height: 72px; display: flex; align-items: center; gap: 40px; padding-inline: 32px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; text-decoration: none; }
+    .brand img { width: 26px; height: 26px; }
+    .nav nav { display: flex; gap: 26px; font-size: 15px; }
+    .nav nav a { text-decoration: none; color: var(--body); }
+    .nav nav a:hover { color: var(--ink); }
+    .nav .end { margin-left: auto; display: flex; gap: 8px; }
+    @media (max-width: 860px) { .nav nav, .nav .end .light { display: none; } .nav .frame { padding-inline: 16px; } }
 
-    /* Buttons and keycaps */
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-    .button { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; background: linear-gradient(180deg, #2b95ff, #0a7cf5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(0, 0, 0, .2), 0 10px 24px -12px rgba(0, 0, 0, .7); color: #fff; font-weight: 500; text-decoration: none; line-height: 1; }
-    .button:hover { background: linear-gradient(180deg, #45a3ff, #1888ff); }
-    .button svg { width: 16px; height: 16px; }
-    .quiet { text-decoration: none; padding: 13px 4px; line-height: 1; border-bottom: 1px solid transparent; }
-    .quiet:hover { border-bottom-color: var(--muted); }
-    kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9em; height: 1.75em; padding: 0 .5em; border-radius: .38em; font: 500 .82em var(--mono); color: var(--text); background: linear-gradient(#2c2e36, #1e2027); border: 1px solid rgba(255, 255, 255, .14); border-bottom-width: 3px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 6px rgba(0, 0, 0, .5); vertical-align: .1em; }
+    /* Section heads: the title on the left, what it means on the right */
+    .head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: start; }
+    .head .over { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    .head h2 { font-size: clamp(30px, 3.2vw, 38px); line-height: 1.12; }
+    .head > p { padding-top: 34px; font-size: 16px; line-height: 1.55; color: var(--body); max-width: 520px; }
+    .head.row { align-items: center; }
+    .head.row > :last-child { justify-self: end; }
+    @media (max-width: 860px) { .head { grid-template-columns: 1fr; } .head > p { padding-top: 0; } .head.row > :last-child { justify-self: start; } }
 
-    .shot { position: relative; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .7); }
-    /* Stood on a polished floor; the reflection falls into the section's bottom padding */
-    .reflect { -webkit-box-reflect: below 6px linear-gradient(transparent 76%, rgba(255, 255, 255, .16)); }
-        .shot video, .shot img { width: 100%; height: auto; }
+    section { padding: 112px 0 12px; }
 
     /* Hero */
-    .hero { padding: 88px 0 104px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-    .hero h1 { font-size: clamp(44px, 5.3vw, 72px); }
-    .hero .lead { margin: 26px 0 34px; font-size: 20px; color: #b4b4bc; max-width: 30em; }
-    .hero .lead kbd { font-size: 17px; }
-    .meta { margin-top: 18px; font-size: 13.5px; color: var(--muted); }
-    @media (max-width: 920px) { .hero { grid-template-columns: 1fr; padding-top: 56px; gap: 40px; } }
+    .hero { padding-top: 96px; border-top: 0 !important; }
+    .hero h1 { font-size: clamp(38px, 4.4vw, 54px); line-height: 1.06; letter-spacing: -0.03em; }
+    .hero .head > div > p:first-child { padding-top: 10px; font-size: 16px; line-height: 1.55; color: var(--body); max-width: 520px; }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+    .hero .version { margin-top: 16px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 860px) { .hero { padding-top: 56px; } .hero .head > div > p:first-child { padding-top: 0; } }
 
-    /* Showcase carousel */
-    .tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { flex: none; display: flex; align-items: center; gap: 9px; padding: 8px 14px 8px 8px; border-radius: 14px; border: 0; cursor: pointer; color: var(--muted); font-size: 14.5px; font-weight: 500; overflow: hidden; }
-    .tab img { width: 28px; height: 28px; }
-    .tab[aria-selected="true"] { color: var(--text); background: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05)); }
-    .tab .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--blue); }
-    .stage { position: relative; aspect-ratio: 16 / 9; }
-    .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
-    .stage video.on { opacity: 1; }
-    .step { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: rgba(20, 20, 26, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); cursor: pointer; display: grid; place-items: center; z-index: 2; }
-    .step:hover { background: rgba(20, 20, 26, .8); }
-    .step svg { width: 18px; height: 18px; }
-    .step.prev { left: 16px; }
-    .step.next { right: 16px; }
-    .caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; margin-top: 26px; min-height: 92px; }
-    .caption h3 { font-size: 26px; letter-spacing: -0.025em; }
-    .caption p { margin-top: 8px; color: var(--muted); font-size: 16.5px; max-width: 44em; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 380px; }
-    .chips span { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); color: #c7c7cf; }
-    @media (max-width: 760px) { .caption { grid-template-columns: 1fr; } .chips { justify-content: flex-start; } .step { width: 36px; height: 36px; } }
+    .tile { position: relative; border-radius: 20px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--tile-edge); overflow: hidden; }
+    .tiles { padding: 40px 12px 12px; display: grid; gap: 12px; }
 
-    /* Rings */
-    .rings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .rings article { border-radius: 20px; padding: 28px 26px 30px; }
-    /* The render's shadow is clipped square at the image edge; fade it out radially */
-    .rings img { width: 64%; margin: 0 auto 22px; -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%); mask-image: radial-gradient(circle, #000 60%, transparent 71%); }
-    .rings h3 { font-size: 20px; letter-spacing: -0.02em; }
-    .rings p { margin-top: 8px; color: var(--muted); font-size: 15.5px; }
-    .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
-    @media (max-width: 920px) { .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .rings { grid-template-columns: 1fr; } }
+    /* The ring carousel: Halo's real rings, the one in the middle playing through its slices */
+    .show { padding: 24px; }
+    .stage { position: relative; height: calc(var(--size) + 150px); --step: clamp(150px, 24vw, 300px); --size: clamp(230px, 29vw, 350px); }
+    .ring { position: absolute; left: 50%; top: 0; width: var(--size); margin-left: calc(var(--size) / -2); text-align: center; transform-origin: 50% 35%; transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .7s; }
+    .ring img { width: 100%; aspect-ratio: 1; }
+    .ring .label { margin-top: 6px; transition: opacity .4s; }
+    .ring .label h3 { font-weight: 400; font-size: 17px; }
+    .ring .label p { margin: 4px auto 0; max-width: 270px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+    .ring:not(.mid) { cursor: pointer; }
+    .ring:not(.mid) .label { opacity: .55; }
+    .ring.far .label, .ring.gone .label { opacity: 0; }
+    .ring.gone { pointer-events: none; }
+    .stage .arrow { position: absolute; z-index: 12; top: calc(var(--size) + 22px); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); transition: background .2s; }
+    .stage .arrow:hover { background: rgba(0, 0, 0, .06); }
+    .stage .arrow svg { width: 16px; height: 16px; }
+    .stage .arrow.prev { left: calc(50% - 175px); }
+    .stage .arrow.next { right: calc(50% - 175px); }
+    .rail { display: flex; align-items: center; gap: 16px; }
+    .chips { display: flex; gap: 2px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 15.5px; color: var(--body); transition: background .2s, box-shadow .2s; }
+    .chip:hover { color: var(--ink); }
+    .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--tile-edge), 0 1px 2px rgba(0, 0, 0, .05); }
+    @media (max-width: 700px) {
+      .show { padding: 16px 0; }
+      .stage .arrow.prev { left: 8px; } .stage .arrow.next { right: 8px; }
+      .rail .pill { display: none; }
+      .ring:not(.mid) .label { opacity: 0; }
+      .chips { padding-inline: 12px; }
+    }
 
-    /* Settings */
-    .settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
-    .settings figure { margin: 0; }
-    .settings figcaption { margin-top: 16px; }
-    .settings figcaption b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
-    .settings figcaption span { display: block; margin-top: 4px; font-size: 15.5px; color: var(--muted); }
-    @media (max-width: 760px) { .settings { grid-template-columns: 1fr; } }
+    /* Apps: a wall of the apps with rings, like a row of customer logos */
+    .apps-section { padding-top: 64px; padding-bottom: 0; }
+    .apps-section .head p { color: var(--ink); font-size: 16px; }
+    .apps-wall { margin-top: 44px; display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--rule); }
+    .apps-wall a { display: grid; justify-items: center; gap: 10px; padding: 28px 8px 26px; text-decoration: none; color: var(--muted); font-size: 14px; }
+    .apps-wall a + a { box-shadow: -1px 0 0 var(--rule); }
+    .apps-wall img { width: 52px; height: 52px; transition: transform .3s; }
+    .apps-wall a:hover img { transform: translateY(-2px); }
+    .apps-wall a:hover { color: var(--ink); }
+    @media (max-width: 860px) { .apps-wall { grid-template-columns: repeat(4, 1fr); } .apps-wall a:nth-child(4n + 1) { box-shadow: none; } .apps-wall a:nth-child(n + 5) { border-top: 1px solid var(--rule); } }
 
-    /* Privacy */
-    .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .three div { border-radius: 20px; padding: 28px 26px; }
-    .three svg { width: 26px; height: 26px; color: rgb(var(--accent)); margin-bottom: 18px; }
-    .three h3 { font-size: 19px; letter-spacing: -0.015em; }
-    .three p { margin-top: 10px; color: var(--muted); font-size: 15.5px; }
-    @media (max-width: 760px) { .three { grid-template-columns: 1fr; } }
+    /* Film: the recordings, edge to edge */
+    .film-section { padding-bottom: 0; }
+    .toggle { display: flex; justify-content: center; margin: 44px auto 0; padding: 0 16px; }
+    .toggle .track { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--tile-edge); overflow-x: auto; scrollbar-width: none; }
+    .toggle .track::-webkit-scrollbar { display: none; }
+    .toggle .chip { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 10px; height: 38px; }
+    .toggle .chip img { width: 22px; height: 22px; }
+    .toggle .chip .bar { position: absolute; left: 16px; right: 16px; bottom: 4px; height: 2px; border-radius: 2px; overflow: hidden; opacity: 0; }
+    .toggle .chip[aria-selected="true"] .bar { opacity: 1; }
+    .toggle .chip .bar i { display: block; width: 0; height: 100%; background: var(--ink); }
+    .film { position: relative; z-index: 1; margin-top: 32px; width: 100%; aspect-ratio: 16 / 9; max-height: 88vh; overflow: hidden; background: #111; }
+    .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; }
+    .film video.on { opacity: 1; }
+    .film::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); pointer-events: none; }
+    .caption { position: absolute; z-index: 2; left: 50%; width: var(--frame); translate: -50% 0; bottom: clamp(20px, 4vw, 44px); padding-inline: 32px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; color: var(--white); pointer-events: none; }
+    .caption > div { max-width: 540px; }
+    .caption h3 { font-weight: 400; font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -0.02em; line-height: 1.18; }
+    .caption p { margin-top: 8px; color: rgba(255, 255, 255, .8); font-size: 15.5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; max-width: 420px; justify-content: flex-end; }
+    .tags span { font-size: 13.5px; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .film .step { position: absolute; z-index: 3; top: 45%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--white); background: rgba(20, 20, 20, .45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transition: opacity .25s; }
+    .film:hover .step, .film .step:focus-visible { opacity: 1; }
+    .film .step svg { width: 18px; height: 18px; }
+    .film .prev { left: 24px; } .film .next { right: 24px; }
+    @media (max-width: 700px) {
+      .film { aspect-ratio: auto; max-height: none; background: var(--page); }
+      .film video { position: relative; height: auto; aspect-ratio: 16 / 9; display: none; opacity: 1; }
+      .film video.on { display: block; }
+      .film::after { display: none; }
+      .caption { position: static; translate: none; width: auto; padding: 20px 16px 28px; color: var(--ink); flex-direction: column; align-items: start; }
+      .caption p { color: var(--muted); }
+      .tags { justify-content: flex-start; }
+      .tags span { background: var(--white); box-shadow: inset 0 0 0 1px var(--tile-edge); }
+      .film .step { opacity: 1; top: calc(100vw * 9 / 32); width: 34px; height: 34px; }
+      .film .prev { left: 8px; } .film .next { right: 8px; }
+    }
 
-    /* Install */
-    .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .steps li { counter-increment: step; border-radius: 18px; padding: 24px 22px 26px; }
-    .steps h3::before { content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(180deg, #2b95ff, #0a7cf5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); color: #fff; font: 500 14px var(--mono); margin-bottom: 18px; }
-    .steps h3 { font-size: 17.5px; letter-spacing: -0.01em; line-height: 1.3; }
-    .steps p { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
-    .steps code { font: 500 13px var(--mono); color: var(--text); background: #262a33; padding: 1px 6px; border-radius: 5px; }
-    @media (max-width: 980px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+    /* Bento tiles */
+    .bento-2 { grid-template-columns: 1fr 1fr; }
+    .bento-4 { grid-template-columns: repeat(4, 1fr); padding-top: 0; }
+    .bento-3 { grid-template-columns: repeat(3, 1fr); padding-top: 0; }
+    .big { min-height: 570px; display: flex; flex-direction: column; }
+    .big .what { margin-top: auto; padding: 24px 20px 22px; }
+    .what p, .mini p { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .warm { background: radial-gradient(120% 90% at 0% 100%, #d93b1e 0%, transparent 60%), radial-gradient(90% 80% at 100% 0%, #f5b35c 0%, transparent 65%), radial-gradient(80% 70% at 30% 30%, #f08a4b 0%, transparent 70%), #8a2a1c; box-shadow: none; color: var(--white); }
+    .cool { background: radial-gradient(90% 80% at 20% 10%, #8fb0c6 0%, transparent 60%), radial-gradient(90% 90% at 90% 100%, #1d1838 0%, transparent 65%), radial-gradient(80% 70% at 60% 50%, #4e5f9a 0%, transparent 70%), #2e3658; box-shadow: none; color: var(--white); }
+    .warm::before, .cool::before { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .22; mix-blend-mode: overlay; pointer-events: none; }
+    .warm .what p, .cool .what p { color: rgba(255, 255, 255, .82); }
+    .mini { min-height: 230px; padding: 20px; display: flex; flex-direction: column; }
+    .mini .icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--white); box-shadow: inset 0 0 0 1px var(--tile-edge); }
+    .mini .icon svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .mini h3 { margin-top: auto; }
+    @media (max-width: 1000px) { .bento-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 760px) { .bento-2, .bento-3, .bento-4 { grid-template-columns: 1fr; } .big { min-height: 500px; } .mini { min-height: 190px; } }
+
+    /* Rewrite demo: a draft that changes when you pick an action */
+    .sheet { position: relative; margin: 20px 20px 0; padding: 24px 26px 22px; border-radius: 14px; background: var(--white); color: var(--ink); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .35); }
+    .sheet .from { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
+    .sheet .from i { width: 8px; height: 8px; border-radius: 50%; background: #d4471f; }
+    .sheet .draft { margin-top: 14px; min-height: 7.75em; font-size: 17px; line-height: 1.55; transition: opacity .25s; }
+    .sheet .draft.out { opacity: 0; }
+    .sheet .chips { margin: 18px 0 0; padding: 0; flex-wrap: wrap; gap: 6px; }
+    .sheet .chip { height: 34px; padding: 0 13px; font-size: 14.5px; background: var(--tile); box-shadow: none; }
+    .sheet .chip[aria-pressed="true"] { background: var(--ink); color: var(--white); box-shadow: none; }
+
+    /* Flashcard: click to turn it over */
+    .card-area { flex: 1; display: grid; place-items: center; align-content: center; padding: 40px 28px 0; perspective: 1200px; }
+    .flash { position: relative; width: min(100%, 400px); aspect-ratio: 1.55; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+    .flash.flipped { transform: rotateY(180deg); }
+    .flash > div { position: absolute; inset: 0; display: grid; align-content: center; gap: 10px; padding: 28px; border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--tile-edge), 0 18px 36px -22px rgba(0, 0, 0, .3); backface-visibility: hidden; -webkit-backface-visibility: hidden; text-align: center; }
+    .flash .back { transform: rotateY(180deg); }
+    .flash small { font-size: 13px; color: var(--muted); }
+    .flash strong { font-weight: 400; font-size: 21px; letter-spacing: -0.015em; line-height: 1.3; }
+    .flip-hint { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+
+    .note-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 28px 32px 40px; }
+    .note-row img { width: 40px; height: 40px; }
+    .note-row div { flex: 1; min-width: 240px; }
+    .note-row p { color: var(--muted); font-size: 15px; }
+    @media (max-width: 700px) { .note-row { padding-inline: 16px; } }
+
+    /* File flow: a selection turning into a saved copy */
+    .flow { display: grid; gap: 12px; align-content: start; padding: 44px 32px 0; max-width: 470px; margin-inline: auto; width: 100%; }
+    .flow > * { opacity: 0; translate: 0 10px; transition: opacity .5s, translate .5s cubic-bezier(.3, .7, .2, 1); }
+    .flow.play > * { opacity: 1; translate: 0 0; }
+    .flow.play > :nth-child(2) { transition-delay: .5s; } .flow.play > :nth-child(3) { transition-delay: 1.1s; } .flow.play > :nth-child(4) { transition-delay: 1.7s; }
+    .bubble { justify-self: start; max-width: 330px; padding: 12px 16px; border-radius: 18px; background: var(--white); color: var(--ink); font-size: 15px; line-height: 1.45; }
+    .bubble.mine { justify-self: end; background: rgba(255, 255, 255, .1); color: var(--white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .bubble .fmt { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .bubble .fmt span { font-size: 13px; padding: 3px 9px; border-radius: 999px; background: var(--tile); }
+    .bubble .fmt span.pick { background: var(--ink); color: var(--white); }
+    .bubble.done { display: flex; align-items: center; gap: 9px; border-radius: 999px; padding: 9px 16px 9px 10px; }
+    .bubble.done b { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #2a9d55; color: var(--white); font-size: 12px; }
+
+    .formats { margin: 20px 20px 0; border-radius: 14px; background: var(--white); box-shadow: inset 0 0 0 1px var(--tile-edge); overflow: hidden; }
+    .formats div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 16px 20px; font-size: 15px; }
+    .formats div + div { border-top: 1px solid var(--rule); }
+    .formats dt { color: var(--muted); }
+    .formats dd { margin: 0; }
+
+    /* Customize: rows split down the middle, like reference documentation */
+    .rows { margin-top: 44px; border-top: 1px solid var(--rule); }
+    .rows > div { display: grid; grid-template-columns: 1fr 1fr; }
+    .rows > div + div { border-top: 1px solid var(--rule); }
+    .rows .text { padding: 36px 32px 40px; }
+    .rows .text > p { margin-top: 8px; color: var(--muted); max-width: 470px; }
+    .rows .text h3 { font-size: 18px; font-weight: 400; }
+    .rows .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; margin-top: 32px; max-width: 470px; }
+    .rows .pairs h4 { margin: 0; font-size: 15px; font-weight: 500; }
+    .rows .pairs p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .rows .visual { padding: 12px; box-shadow: -1px 0 0 var(--rule); display: grid; }
+    .panel { border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--tile-edge); padding: 20px 22px; overflow: hidden; }
+    .panel .chips { margin: 0 0 16px; padding: 0; }
+    .panel .chip { height: 32px; padding: 0 12px; font-size: 14px; }
+    .panel .chip[aria-selected="true"] { background: var(--tile); box-shadow: none; }
+    .keys { margin: 0; padding: 0; list-style: none; font-size: 14.5px; }
+    .keys li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 2px; }
+    .keys li + li { border-top: 1px dashed var(--rule); }
+    .keys kbd { font: 14px var(--sans); color: var(--muted); }
+    .rows > .wide { grid-template-columns: 1fr; }
+    .rows > .wide .text { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; align-items: start; padding-bottom: 28px; }
+    .rows > .wide .text h3 { grid-column: 1; }
+    .rows > .wide .text > p { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    .rows > .wide .chips { grid-column: 1; margin: 6px 0 0; padding: 0; flex-wrap: wrap; }
+    .rows > .wide .chip { height: 36px; padding: 0 14px; font-size: 15px; background: none; }
+    .rows > .wide .chip[aria-selected="true"] { background: var(--tile); box-shadow: inset 0 0 0 1px var(--tile-edge); }
+    .rows > .wide .visual { box-shadow: none; padding: 0 12px 12px; }
+    .shot { position: relative; aspect-ratio: 1600 / 1143; }
+    .shot img { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .4s; }
+    .shot img.on { opacity: 1; }
+    .shot-note { margin: 14px 20px 8px; color: var(--muted); font-size: 15px; text-align: center; }
+    @media (max-width: 860px) { .rows > .wide .text { grid-template-columns: 1fr; } .rows > .wide .text > p { grid-column: 1; grid-row: auto; } }
+    .shot { border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--tile-edge); background: #1e1e1e; }
+    .form { display: grid; gap: 14px; font-size: 14.5px; align-content: center; }
+    .form label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; }
+    .form label span { display: block; padding: 10px 12px; border-radius: 10px; background: var(--page); box-shadow: inset 0 0 0 1px var(--tile-edge); color: var(--ink); font-size: 14.5px; }
+    .form .kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .form .kinds span { padding: 5px 11px; border-radius: 999px; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--tile-edge); color: var(--body); }
+    .form .kinds span:first-child { background: var(--ink); color: var(--white); box-shadow: none; }
+    @media (max-width: 860px) { .rows > div { grid-template-columns: 1fr; } .rows .visual { box-shadow: 0 -1px 0 var(--rule); } .rows .text { padding: 28px 16px 32px; } }
+
+    /* Privacy drawings */
+    .safe { min-height: 420px; }
+    .draw { flex: 1; display: grid; place-items: center; padding: 36px 0 20px; }
+    .draw svg { width: 190px; height: 190px; fill: none; stroke: var(--ink); stroke-width: 1; }
+    .draw .dot { stroke-dasharray: 1 4; stroke-linecap: round; }
+
+    /* Install: four steps in order */
+    .install { padding-bottom: 0; }
+    .steps { margin: 44px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); counter-reset: step; }
+    .steps li { padding: 28px 28px 44px 32px; counter-increment: step; }
+    .steps li + li { box-shadow: -1px 0 0 var(--rule); }
+    .steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 40px; border-radius: 50%; font-size: 13.5px; box-shadow: inset 0 0 0 1px #d8d5d1; color: var(--muted); }
+    .steps p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+    .steps a { color: var(--ink); }
+    .steps code { font: 13.5px var(--mono); color: var(--ink); }
+    @media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(3) { box-shadow: none; } .steps li:nth-child(n + 3) { border-top: 1px solid var(--rule); } }
+    @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } .steps li { box-shadow: none !important; padding-inline: 16px; } .steps li + li { border-top: 1px solid var(--rule); } .steps li::before { margin-bottom: 20px; } }
 
     /* FAQ */
-    .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; }
-    details { border-bottom: 1px solid var(--line); }
-    details:first-child { border-top: 1px solid var(--line); }
-    summary { list-style: none; cursor: pointer; padding: 20px 36px 20px 0; position: relative; font-weight: 500; font-size: 17.5px; }
+    .faq { padding-bottom: 112px; }
+    details { border-bottom: 1px solid var(--rule); }
+    details:first-child { border-top: 1px solid var(--rule); }
+    summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative; font-size: 16.5px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; position: absolute; right: 4px; top: 16px; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
-    details[open] summary::after { transform: rotate(45deg); }
-    details p { padding: 0 36px 22px 0; color: var(--muted); font-size: 16px; }
-    @media (max-width: 860px) { .faq { grid-template-columns: 1fr; gap: 24px; } }
+    summary::before, summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 12px; height: 1.5px; background: var(--ink); transition: transform .3s; }
+    summary::after { transform: rotate(90deg); }
+    details[open] summary::after { transform: rotate(0); }
+    details p { padding: 0 40px 20px 0; color: var(--muted); font-size: 15.5px; }
+    details a { color: var(--ink); }
 
-    .closing { position: relative; overflow: hidden; text-align: center; padding: 130px 0 140px; }
-    /* The ring itself, rising from behind the footer, its top slice lit as if mid-flick */
-    .ring-bg { position: absolute; left: 50%; top: 100%; width: min(1120px, 260vw); transform: translate(-50%, -50%); pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent); mask-image: radial-gradient(closest-side, #000 80%, transparent); }
-    .closing .wrap { position: relative; }
-    .closing img { width: 84px; height: 84px; margin: 0 auto 52px; -webkit-box-reflect: below 4px linear-gradient(transparent 52%, rgba(255, 255, 255, .28)); }
-    .closing h2 { font-size: clamp(40px, 5.5vw, 68px); }
-    .closing p { margin: 16px 0 34px; color: #b4b4bc; font-size: 19px; }
-    .closing .actions { justify-content: center; }
+    .cta-band .frame { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 64px 32px; }
+    .cta-band h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; }
+    .cta-band .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 700px) { .cta-band .frame { padding: 48px 16px; } }
 
-    footer { border-top: 1px solid rgba(255, 255, 255, .08); padding: 30px 0 44px; font-size: 14px; color: var(--muted); }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
-    footer nav { display: flex; gap: 22px; }
-    footer a { color: var(--muted); }
-    footer a:hover { color: var(--text); }
+    footer .frame { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding: 64px 32px 80px; }
+    footer .brand { font-size: 22px; }
+    footer .made { margin-top: 14px; color: var(--muted); font-size: 14px; max-width: 280px; }
+    footer h4 { margin: 0 0 14px; font-size: 14px; font-weight: 400; color: var(--muted); }
+    footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; }
+    footer ul a { text-decoration: none; }
+    footer ul a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 760px) { footer .frame { grid-template-columns: 1fr 1fr; padding-inline: 16px; } footer .frame > :first-child { grid-column: 1 / -1; } }
 
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage video { transition: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ring, .flash, .flow > *, .film video, .sheet .draft { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <header class="nav glass">
-    <div class="wrap">
+  <header class="nav">
+    <div class="frame">
       <a class="brand" href="#top"><img src="media/mark.svg" alt="">Halo</a>
       <nav aria-label="Main">
-        <a href="#apps">In action</a>
-        <a href="#rings">Rings</a>
+        <a href="#text">Text</a>
+        <a href="#files">Files</a>
+        <a href="#apps">Apps</a>
+        <a href="#customize">Customize</a>
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/nakulpatel0306/halo">GitHub</a>
-        <a class="get" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download</a>
       </nav>
+      <div class="end">
+        <a class="pill light small" href="https://github.com/nakulpatel0306/halo">GitHub</a>
+        <a class="pill dark small" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <div class="tint">
-      <div class="wrap hero">
-        <div>
-          <h1>One shortcut.<br>Every app.</h1>
-          <p class="lead">Hold <kbd>⌥</kbd> <kbd>Space</kbd> anywhere on your Mac and a ring of actions opens at your cursor, made for whatever you're pointing at. Flick toward one and let go.</p>
-          <div class="actions">
-            <a class="button" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-              Download for Mac
-            </a>
-            <a class="quiet" href="https://github.com/nakulpatel0306/halo">View the code</a>
+    <section class="hero">
+      <div class="frame">
+        <div class="head pad">
+          <div>
+            <h1>A ring of actions,<br>wherever you point</h1>
+            <div class="actions">
+              <a class="pill dark" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download for Mac</a>
+              <a class="pill light" href="https://github.com/nakulpatel0306/halo">View on GitHub</a>
+            </div>
           </div>
-          <p class="meta" id="version">Free and open source. macOS 14 or later, Apple silicon and Intel.</p>
+          <div>
+            <p>Hold Option-Space in any app and Halo opens a ring at your cursor, made for what you're pointing at: Claude rewrites for highlighted text, conversions for files in Finder, and shortcuts for the app you're in. Flick toward one and let go.</p>
+            <p class="version" id="version">Free and open source. macOS 14 or later, Apple silicon and Intel.</p>
+          </div>
         </div>
-        <div class="shot reflect">
-          <video data-src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline aria-label="Halo rewriting a draft email in Mail with Claude"></video>
+        <div class="tiles">
+          <div class="tile show">
+            <div class="stage" id="stage">
+              <button class="arrow prev" type="button" aria-label="Previous ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+              <button class="arrow next" type="button" aria-label="Next ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+            </div>
+            <div class="rail">
+              <div class="chips" id="ring-chips" aria-label="Rings"></div>
+              <a class="pill dark small" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download</a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section id="apps" class="tint blue">
-      <div class="wrap">
-        <div class="head">
-          <h2>One ring, made for each app.</h2>
-          <p>Halo changes with what you're pointing at. Files get conversions, editors get their own shortcuts, chats get help with texting.</p>
+    <section class="apps-section">
+      <div class="frame">
+        <div class="head row pad">
+          <p>Rings for the apps you already use, or any app you add</p>
+          <a class="pill light" href="#apps">See them in action</a>
         </div>
-        <div class="tabs" role="tablist" aria-label="Apps"></div>
-        <div class="shot stage" id="stage">
-          <button class="step prev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-          <button class="step next" type="button" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <div class="apps-wall">
+          <a href="#apps" data-slide="0"><img src="media/app-finder.png" alt="">Finder</a>
+          <a href="#apps" data-slide="1"><img src="media/app-vscode.png" alt="">VS Code</a>
+          <a href="#apps" data-slide="6"><img src="media/app-cursor.png" alt="">Cursor</a>
+          <a href="#apps" data-slide="2"><img src="media/app-ghostty.png" alt="">Ghostty</a>
+          <a href="#apps" data-slide="4"><img src="media/app-messages.png" alt="">Messages</a>
+          <a href="#customize"><img src="media/app-safari.png" alt="">Safari</a>
+          <a href="#customize"><img src="media/app-chrome.png" alt="">Chrome</a>
+          <a href="#customize"><img src="media/app-zoom.png" alt="">Zoom</a>
         </div>
+      </div>
+    </section>
+
+    <section id="text">
+      <div class="frame">
+        <div class="head pad">
+          <div>
+            <p class="over">Highlighted text</p>
+            <h2>Rewrite, explain and study<br>without switching apps</h2>
+          </div>
+          <p>Highlight text anywhere and the Text ring opens with Claude's rewrites, study tools and quick text fixes. Halo pastes the result back where you were. Claude runs through Claude Code's login, so it uses the plan you already pay for.</p>
+        </div>
+        <div class="tiles bento-2">
+          <div class="tile big warm">
+            <div class="sheet">
+              <p class="from"><i></i>Highlighted in Mail</p>
+              <p class="draft" id="draft" aria-live="polite"></p>
+              <div class="chips" id="tones" aria-label="Rewrite"></div>
+            </div>
+            <div class="what"><h3>Claude, on your plan</h3><p>Professional, Fix Grammar, Shorter, Explain, Reply, Translate, tone rewrites and your own prompts. No API bill.</p></div>
+          </div>
+          <div class="tile big">
+            <div class="card-area">
+              <button class="flash" id="flash" type="button" aria-label="Flashcard. Turn it over.">
+                <div class="front"><small>Flashcard from Biology 201, lecture 9</small><strong>What does one turn of the Krebs cycle produce?</strong></div>
+                <div class="back"><small>Answer</small><strong>3 NADH, 1 FADH₂, 1 ATP (or GTP) and 2 CO₂</strong></div>
+              </button>
+              <p class="flip-hint">Click the card to turn it over</p>
+            </div>
+            <div class="what"><h3>Study Notes and Flashcards</h3><p>Notes in Markdown, ready for Obsidian, and flashcards that import straight into Anki, from highlighted text or lecture PDFs.</p></div>
+          </div>
+        </div>
+        <div class="tiles bento-4">
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.2 2.2 0 1 1 3 2c-.6.3-.8.7-.8 1.3M10 13.8v.1"/></svg></span><h3>Explain</h3><p>Ask what a passage, an error message or a text actually means.</p></div>
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h8M7 3v2M5 5c.5 3 2.5 5 5 6M9 5c-.5 3-2.5 5-5 6M11 17l3.5-8 3.5 8M12.2 14.5h4.6"/></svg></span><h3>Translate</h3><p>Translate the selection and paste it back in place.</p></div>
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 2.5V7M10 13v4.5"/></svg></span><h3>Commit messages</h3><p>Highlight a diff and Claude writes the commit message for it.</p></div>
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h8M4 14h5M14 12l2 2-2 2"/></svg></span><h3>Text tools</h3><p>Change case, sort lines, format JSON and encode Base64 or URLs, all on your Mac.</p></div>
+        </div>
+        <div class="note-row">
+          <img src="media/app-messages.png" alt="">
+          <div><h3>In Messages</h3><p>Rewrite the reply you're typing as Funnier, Friendlier, Serious or Flirty. No highlighting needed.</p></div>
+          <a class="pill light" href="#apps" data-slide="5">Watch it</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="files">
+      <div class="frame">
+        <div class="head pad">
+          <div>
+            <p class="over">Files in Finder</p>
+            <h2>Convert, compress and merge<br>right in Finder</h2>
+          </div>
+          <p>Select files in Finder and the Files ring offers only what fits them. Copies are saved next to the originals, made with the converters already built into macOS, so there's nothing else to install.</p>
+        </div>
+        <div class="tiles bento-2">
+          <div class="tile big cool">
+            <div class="flow" id="flow">
+              <p class="bubble mine">IMG_2042.heic selected</p>
+              <div class="bubble">Convert to
+                <div class="fmt"><span class="pick">JPG</span><span>PNG</span><span>AVIF</span><span>PDF</span><span>GIF</span><span>TIFF</span><span>ICO</span><span>ICNS</span></div>
+              </div>
+              <p class="bubble mine">JPG</p>
+              <p class="bubble done"><b>✓</b>Saved IMG_2042.jpg next to the original</p>
+            </div>
+            <div class="what"><h3>Formats that fit the file</h3><p>Convert only lists what a file can really become, so you never pick a format that fails.</p></div>
+          </div>
+          <div class="tile big">
+            <dl class="formats">
+              <div><dt>Images</dt><dd>JPG, PNG, HEIC, AVIF, PDF, GIF, TIFF, ICO, ICNS</dd></div>
+              <div><dt>PDFs</dt><dd>PNG or JPG pages, plain text</dd></div>
+              <div><dt>Documents</dt><dd>PDF, Word, Text, RTF, HTML, ODT</dd></div>
+              <div><dt>Audio</dt><dd>M4A, WAV, FLAC, AIFF</dd></div>
+              <div><dt>Video</dt><dd>MP4, MOV, animated GIF, or just the sound</dd></div>
+            </dl>
+            <div class="what"><h3>What each file can become</h3><p>Images, PDFs, Word and RTF documents, audio and video, converted on your Mac.</p></div>
+          </div>
+        </div>
+        <div class="tiles bento-3">
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6V3h3M14 3h3v3M17 14v3h-3M6 17H3v-3M7 8h6M7 11h6M7 14h3"/></svg></span><h3>Copy Text</h3><p>Pull the text out of an image or a scanned PDF, read on your Mac.</p></div>
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v4H3M13 3v4h4M7 17v-4H3M13 17v-4h4"/></svg></span><h3>Compress, resize, remove background</h3><p>Shrink images, PDFs and video, resize or rotate photos, and cut out the background.</p></div>
+          <div class="tile mini"><span class="icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5zM12 3v3h3M8 10h4M8 13h4"/></svg></span><h3>Merge, split and zip</h3><p>Combine PDFs into one, split one into pages, or zip anything you've selected.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" class="film-section">
+      <div class="frame">
+        <div class="head pad">
+          <div>
+            <p class="over">In action</p>
+            <h2>Watch it work in real apps</h2>
+          </div>
+          <p>Recordings of Halo in Finder, VS Code, Cursor, Ghostty and Messages. Pick one, or let them play through.</p>
+        </div>
+      </div>
+      <div class="toggle"><div class="track" id="film-tabs" role="tablist" aria-label="Apps"></div></div>
+      <div class="film" id="film">
+        <button class="step prev" type="button" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <button class="step next" type="button" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
         <div class="caption" aria-live="polite">
           <div><h3 id="slide-title"></h3><p id="slide-text"></p></div>
-          <div class="chips" id="slide-chips"></div>
+          <div class="tags" id="slide-tags"></div>
         </div>
       </div>
     </section>
 
-    <section id="rings" class="tint teal">
-      <div class="wrap">
-        <div class="head">
-          <h2>A ring for whatever you're pointing at.</h2>
-          <p>Each action keeps its direction, like numbers on a watch, so after a day you flick without looking.</p>
-        </div>
-        <div class="rings">
-          <article class="glass"><img src="media/ring-text.png" alt="The Text ring" loading="lazy"><h3>Highlighted text</h3><p>Professional, Fix Grammar, Shorter, Explain, Reply, Study Notes, Flashcards and a commit message from a diff.</p></article>
-          <article class="glass"><img src="media/ring-files.png" alt="The Files ring" loading="lazy"><h3>Files in Finder</h3><p>Convert, Compress, Copy Text from images, Copy for AI, Merge, Zip, Open in Cursor.</p></article>
-          <article class="glass"><img src="media/ring-everywhere.png" alt="The Everywhere ring" loading="lazy"><h3>Everywhere else</h3><p>Screenshot, Grab Text from the screen, Pick Color, Paste Plain, Keep Awake.</p></article>
-          <article class="glass"><img src="media/ring-vscode.png" alt="The VS Code ring" loading="lazy"><h3>VS Code and Cursor</h3><p>Commands, Go to File, Terminal, Comment, Format, Source Control, pressing the editor's own shortcuts.</p></article>
-          <article class="glass"><img src="media/ring-ghostty.png" alt="The Ghostty ring" loading="lazy"><h3>Ghostty</h3><p>Start Claude Code in one flick, split right or down, zoom a split, jump between prompts.</p></article>
-          <article class="glass"><img src="media/ring-messages.png" alt="The Messages ring" loading="lazy"><h3>Messages</h3><p>Ask what their last text meant, sum up the chat, or make your reply funnier, friendlier or more serious.</p></article>
-        </div>
-        <p class="note">Also ready-made: Chrome and Safari, Notion, Obsidian and Zoom. Add a ring for any other app in a minute.</p>
-      </div>
-    </section>
-
-    <section class="tint pink">
-      <div class="wrap">
-        <div class="head">
-          <h2>Make it yours. Make it comfortable.</h2>
-          <p>Drag any of 100+ tools onto any ring, or add your own Claude prompts, shortcuts, links and scripts. Size, text and motion all bend to how you work.</p>
-        </div>
-        <div class="settings">
-          <figure><div class="shot"><img src="media/settings-ring-editor.jpg" alt="Halo's Ring Editor with the tool library" loading="lazy"></div><figcaption><b>Ring Editor</b><span>Drag tools in and out of each ring from a library of 100+.</span></figcaption></figure>
-          <figure><div class="shot"><img src="media/settings-app-rings.jpg" alt="App Rings settings listing each app's ring" loading="lazy"></div><figcaption><b>App rings</b><span>A ring for each app, each one yours to edit.</span></figcaption></figure>
-          <figure><div class="shot"><img src="media/settings-appearance.jpg" alt="Appearance settings with a live ring preview" loading="lazy"></div><figcaption><b>Appearance</b><span>Accent colour, light or dark, glass or solid, with a live preview.</span></figcaption></figure>
-          <figure><div class="shot"><img src="media/settings-size-and-motion.jpg" alt="Settings for ring size, text size and animation" loading="lazy"></div><figcaption><b>Easy on the eyes</b><span>Bigger ring and text, names on or off, animations off.</span></figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="tint green">
-      <div class="wrap">
-        <div class="head"><h2>Yours, on your Mac.</h2></div>
-        <div class="three">
-          <div class="glass">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-            <h3>Local by default</h3><p>Text tools and file conversions run on your Mac with macOS's own converters. Results are saved next to the original, never over it.</p>
+    <section id="customize">
+      <div class="frame">
+        <div class="head row pad">
+          <div>
+            <p class="over">Settings</p>
+            <h2>Make every ring your own</h2>
           </div>
-          <div class="glass">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.1 5.4L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1z"/></svg>
-            <h3>Claude only when you ask</h3><p>Claude actions send only what you selected, through your own Claude Code login or API key. Nothing else leaves your Mac.</p>
+          <a class="pill light" href="https://github.com/nakulpatel0306/halo#features">Read the full feature list</a>
+        </div>
+        <div class="rows">
+          <div>
+            <div class="text">
+              <h3>App rings</h3>
+              <p>Each app gets a ring of its own shortcuts, and Halo presses them for you. Turn any ring on or off, or build one for an app you use.</p>
+              <div class="pairs">
+                <div><h4>Cursor and VS Code</h4><p>Commands, Go to File, the terminal, and Cursor's AI panels</p></div>
+                <div><h4>Ghostty</h4><p>Claude Code in one flick, splits and prompt jumps</p></div>
+                <div><h4>Chrome and Safari</h4><p>Tabs, reload, dev tools and your GitHub pull requests</p></div>
+                <div><h4>Notion, Obsidian, Zoom</h4><p>Search, new pages, graph view, mute and screen share</p></div>
+              </div>
+            </div>
+            <div class="visual">
+              <div class="panel">
+                <div class="chips" id="key-tabs" role="tablist" aria-label="App ring"></div>
+                <ul class="keys" id="keys"></ul>
+              </div>
+            </div>
           </div>
-          <div class="glass">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-            <h3>No account, no tracking</h3><p>No sign-up and no analytics. The only other request is a daily check on GitHub for a new version.</p>
+          <div class="wide">
+            <div class="text">
+              <h3>Settings that show you the result</h3>
+              <p>Every pane previews what it changes. Drag tools onto a ring in the Ring Editor, give each app its own ring, and pick colors, size and motion while a live ring updates beside you.</p>
+              <div class="chips" id="pane-tabs" role="tablist" aria-label="Settings panes"></div>
+            </div>
+            <div class="visual">
+              <div class="shot" id="shots">
+                <img class="on" src="media/settings-ring-editor.jpg" alt="The Ring Editor, with a ring of tools next to the searchable library of 100+ tools">
+                <img src="media/settings-app-rings.jpg" alt="App Rings, listing the ring for each app with a switch to turn it on or off" loading="lazy">
+                <img src="media/settings-appearance.jpg" alt="Appearance settings with accent colors, light and dark, and a live ring preview" loading="lazy">
+                <img src="media/settings-size-and-motion.jpg" alt="Size and motion settings for the ring, its text and its animation" loading="lazy">
+              </div>
+              <p class="shot-note" id="shot-note" aria-live="polite"></p>
+            </div>
+          </div>
+          <div>
+            <div class="text">
+              <h3>Custom actions</h3>
+              <p>Add your own Claude prompts, recorded keyboard shortcuts, links, macOS Shortcuts, shell commands that get the selection, and apps.</p>
+            </div>
+            <div class="visual">
+              <div class="panel form">
+                <div class="kinds"><span>Claude prompt</span><span>Shortcut</span><span>Link</span><span>macOS Shortcut</span><span>Shell command</span><span>App</span></div>
+                <label>Name<span>Make it a tweet</span></label>
+                <label>Prompt<span>Rewrite this as a single tweet, under 280 characters, in my voice.</span></label>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="install" class="tint clay">
-      <div class="wrap">
-        <div class="head">
-          <h2>Install in a minute.</h2>
-          <p>Halo is free and isn't on the App Store, so there's one extra click the first time.</p>
+    <section>
+      <div class="frame">
+        <div class="head row pad">
+          <h2>Private by design</h2>
+          <a class="pill light" href="https://github.com/nakulpatel0306/halo">Read the code</a>
+        </div>
+        <div class="tiles bento-3" style="padding-top: 40px">
+          <div class="tile mini safe">
+            <div class="draw"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="80"/><circle cx="95" cy="95" r="34"/><path d="M95 15v46M95 129v46M15 95h46M129 95h46M38 38l33 33M119 119l33 33M152 38l-33 33M71 119l-33 33"/><circle class="dot" cx="95" cy="95" r="57"/></svg></div>
+            <h3>Runs on your Mac</h3><p>Conversions, text tools and screen text all happen on your Mac and never leave it.</p>
+          </div>
+          <div class="tile mini safe">
+            <div class="draw"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="80" class="dot"/><circle cx="80" cy="95" r="65"/><circle cx="70" cy="95" r="55"/><circle cx="60" cy="95" r="45"/><circle cx="50" cy="95" r="35"/></svg></div>
+            <h3>No account, no analytics</h3><p>Nothing to sign up for and no tracking. One daily check on GitHub for a new version is all it sends on its own.</p>
+          </div>
+          <div class="tile mini safe">
+            <div class="draw"><svg viewBox="0 0 190 190" aria-hidden="true"><path d="M20 150h150" class="dot"/><path d="M40 150V70l55-40 55 40v80"/><path d="M75 150v-45h40v45M40 70h110"/><path d="M95 30V10" class="dot"/></svg></div>
+            <h3>Claude only when you choose</h3><p>Claude sees only what you send it, through your own Claude Code login or API key.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <div class="frame">
+        <div class="head pad">
+          <h2>Install in a minute</h2>
+          <p style="padding-top: 8px">Halo is free and isn't on the App Store, so there's one extra click the first time you open it.</p>
         </div>
         <ol class="steps">
-          <li class="glass"><h3>Move it to Applications</h3><p><a href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download Halo.zip</a>, unzip it, drag Halo.app into Applications and open it from there.</p></li>
-          <li class="glass"><h3>Click Open Anyway</h3><p>Halo isn't notarized, so macOS asks first. In System Settings › Privacy &amp; Security, click Open Anyway. Once.</p></li>
-          <li class="glass"><h3>Follow the Guide</h3><p>It ticks off each step: allow Accessibility, then click OK when macOS asks if Halo can control Finder.</p></li>
-          <li class="glass"><h3>Sign in to Claude, if you like</h3><p>For the Claude actions, run <code>claude</code> once to sign in, or paste your own API key. Everything else works without it.</p></li>
+          <li><h3>Move it to Applications</h3><p><a href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download Halo.zip</a>, unzip it, drag Halo.app into Applications and open it from there.</p></li>
+          <li><h3>Click Open Anyway</h3><p>Halo isn't notarized, so macOS asks first. In System Settings › Privacy &amp; Security, click Open Anyway. Only once.</p></li>
+          <li><h3>Follow the Guide</h3><p>It ticks off each step: allow Accessibility, then click OK when macOS asks if Halo can control Finder.</p></li>
+          <li><h3>Sign in to Claude, if you like</h3><p>For the Claude actions, run <code>claude</code> once to sign in, or paste your own API key. Everything else works without it.</p></li>
         </ol>
       </div>
     </section>
 
-    <section id="faq" class="tint indigo">
-      <div class="wrap faq">
-        <div class="head"><h2>Questions.</h2></div>
-        <div>
-          <details><summary>Is Halo really free?</summary><p>Yes. It's open source under the MIT license, with no paid tier. The Claude actions use your own Claude plan through Claude Code, or your own API key.</p></details>
-          <details><summary>Do I need Claude?</summary><p>Only for the Claude actions: rewrites, explanations, study notes, commit messages. Text tools, file conversions, screenshots and every app ring work without it.</p></details>
-          <details><summary>Why does macOS say it can't verify the developer?</summary><p>Notarization needs a paid Apple developer account, which this free project doesn't have. The code is all on GitHub and each release is built from it by GitHub Actions. Click Open Anyway once and macOS remembers.</p></details>
-          <details><summary>Why does it need Accessibility?</summary><p>To read the text you've highlighted, paste results back, and press each app's shortcuts. Halo only reads your selection when you open the ring.</p></details>
-          <details><summary>How do I update?</summary><p>Halo's menu says <b>Update to Halo …</b> when a new version is out. Replace Halo.app in Applications, then turn Halo off and on again in Privacy &amp; Security › Accessibility. Your settings carry over.</p></details>
-          <details><summary>How do I uninstall it?</summary><p>Turn off Open at login, quit Halo from its menu and drag it to the Trash. The README has the commands to clear its settings and permissions too.</p></details>
-          <details><summary>Does it work on Intel Macs?</summary><p>Yes. It's a universal app for Apple silicon and Intel, on macOS 14 Sonoma or later.</p></details>
-          <details><summary>Something isn't working.</summary><p>Open <b>How to Use Halo</b> from its menu for fixes to the common problems, or <a href="https://github.com/nakulpatel0306/halo/issues">open an issue on GitHub</a>.</p></details>
+    <section id="faq" class="faq">
+      <div class="frame">
+        <div class="head pad">
+          <h2>Questions</h2>
+          <div>
+            <details><summary>Is Halo really free?</summary><p>Yes. It's open source under the MIT license, with no paid tier. The Claude actions use your own Claude plan through Claude Code, or your own API key.</p></details>
+            <details><summary>Do I need Claude?</summary><p>Only for the Claude actions: rewrites, explanations, study notes, commit messages. Text tools, file conversions, screenshots and every app ring work without it.</p></details>
+            <details><summary>Why does macOS say it can't verify the developer?</summary><p>Notarization needs a paid Apple developer account, which this free project doesn't have. The code is all on GitHub and each release is built from it by GitHub Actions. Click Open Anyway once and macOS remembers.</p></details>
+            <details><summary>Why does it need Accessibility?</summary><p>To read the text you've highlighted, paste results back, and press each app's shortcuts. Halo only reads your selection when you open the ring.</p></details>
+            <details><summary>How do I update?</summary><p>Halo's menu says <b>Update to Halo …</b> when a new version is out. Replace Halo.app in Applications, then turn Halo off and on again in Privacy &amp; Security › Accessibility. Your settings carry over.</p></details>
+            <details><summary>How do I uninstall it?</summary><p>Turn off Open at login, quit Halo from its menu and drag it to the Trash. The README has the commands to clear its settings and permissions too.</p></details>
+            <details><summary>Does it work on Intel Macs?</summary><p>Yes. It's a universal app for Apple silicon and Intel, on macOS 14 Sonoma or later.</p></details>
+            <details><summary>Something isn't working.</summary><p>Open <b>How to Use Halo</b> from its menu for fixes to the common problems, or <a href="https://github.com/nakulpatel0306/halo/issues">open an issue on GitHub</a>.</p></details>
+          </div>
         </div>
       </div>
     </section>
-
-    <div class="tint closing">
-        <svg class="ring-bg" viewBox="172 172 680 680" aria-hidden="true"><path d="M642.0 221.8A318 318 0 0 1 802.2 382.0L654.3 443.3A158 158 0 0 0 580.7 369.7ZM809.1 398.7A318 318 0 0 1 809.1 625.3L661.2 564.1A158 158 0 0 0 661.2 459.9ZM802.2 642.0A318 318 0 0 1 642.0 802.2L580.7 654.3A158 158 0 0 0 654.3 580.7ZM625.3 809.1A318 318 0 0 1 398.7 809.1L459.9 661.2A158 158 0 0 0 564.1 661.2ZM382.0 802.2A318 318 0 0 1 221.8 642.0L369.7 580.7A158 158 0 0 0 443.3 654.3ZM214.9 625.3A318 318 0 0 1 214.9 398.7L362.8 459.9A158 158 0 0 0 362.8 564.1ZM221.8 382.0A318 318 0 0 1 382.0 221.8L443.3 369.7A158 158 0 0 0 369.7 443.3Z" fill="rgba(255,255,255,.025)" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/><path d="M398.7 214.9A318 318 0 0 1 625.3 214.9L564.1 362.8A158 158 0 0 0 459.9 362.8Z" fill="rgba(10,132,255,.1)" stroke="rgba(100,180,255,.22)" stroke-width="1.5"/><circle cx="512" cy="512" r="118" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.5"/></svg>
-      <div class="wrap">
-        <img src="media/icon.png" alt="">
-        <h2>Hold. Flick. Done.</h2>
-        <p>Free for macOS 14 and later.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download for Mac
-          </a>
-        </div>
-      </div>
-    </div>
   </main>
 
+  <div class="cta-band">
+    <div class="frame">
+      <h2>Hold ⌥ Space. Flick. Let go.</h2>
+      <div class="actions">
+        <a class="pill light" href="https://github.com/nakulpatel0306/halo">View on GitHub</a>
+        <a class="pill dark" href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download for Mac</a>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <div class="wrap">
-      <span>Halo is open source under the MIT license. Made by <a href="https://nakul-patel.dev">Nakul Patel</a>.</span>
-      <nav aria-label="Project"><a href="https://github.com/nakulpatel0306/halo">GitHub</a><a href="https://github.com/nakulpatel0306/halo/releases">Releases</a><a href="https://github.com/nakulpatel0306/halo/issues">Report an issue</a></nav>
+    <div class="frame">
+      <div>
+        <a class="brand" href="#top"><img src="media/mark.svg" alt="">Halo</a>
+        <p class="made">Open source under the MIT license. Made by <a href="https://nakul-patel.dev">Nakul Patel</a>.</p>
+      </div>
+      <div><h4>Halo</h4><ul><li><a href="https://github.com/nakulpatel0306/halo/releases/latest/download/Halo.zip">Download</a></li><li><a href="https://github.com/nakulpatel0306/halo/releases">Releases</a></li><li><a href="https://github.com/nakulpatel0306/halo">Source code</a></li></ul></div>
+      <div><h4>Features</h4><ul><li><a href="#text">Text</a></li><li><a href="#files">Files</a></li><li><a href="#apps">Apps</a></li><li><a href="#customize">Customize</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#install">Install</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://github.com/nakulpatel0306/halo/issues">Report an issue</a></li></ul></div>
     </div>
   </footer>
 
   <script>
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // The hero video loads and plays only once it's on screen, so the page opens fast
-    const hero = document.querySelector('.hero video')
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!hero.src) hero.src = hero.dataset.src
-        if (!still) hero.play().catch(() => {})
-      } else {
-        hero.pause()
-      }
-    }, { rootMargin: '200px' }).observe(hero)
-    if (still) hero.controls = true
-
-    // Name the version the Download button will fetch
     fetch('https://api.github.com/repos/nakulpatel0306/halo/releases/latest')
       .then((r) => (r.ok ? r.json() : null))
       .then((release) => {
@@ -373,18 +651,182 @@
       })
       .catch(() => {})
 
-    // The showcase: one clip per app, each advancing to the next when it ends
-    const slides = [
-      { app: 'Finder', icon: 'finder', video: 'convert', title: 'Convert files without opening an app.', text: 'Select a photo in Finder, flick to Convert, and pick a format. Only the formats it can actually become are offered, and the new file lands next to the original.', chips: ['Convert', 'Compress', 'Copy Text', 'Merge PDFs', 'Zip'] },
-      { app: 'VS Code', icon: 'vscode', video: 'vscode', title: "Your editor's shortcuts, at your cursor.", text: 'Open the terminal, comment a line, hide the sidebar. Halo presses VS Code\'s own shortcuts, so there are none to remember.', chips: ['Commands', 'Go to File', 'Terminal', 'Comment', 'Format'] },
-      { app: 'Ghostty', icon: 'ghostty', video: 'ghostty', title: 'Claude Code, one flick away.', text: 'Ghostty\'s ring types claude and runs it, then splits the pane when you need another shell.', chips: ['Claude Code', 'Split Right', 'Split Down', 'Zoom Split', 'Clear'] },
-      { app: 'Commit messages', icon: 'ghostty', video: 'commit', title: 'A diff becomes a commit message.', text: 'Highlight a diff anywhere, flick to Commit Msg, and Claude writes the message. In a terminal it goes to the clipboard, so nothing runs by accident.', chips: ['Commit Msg', 'Explain', 'Better Prompt'] },
-      { app: 'Messages', icon: 'messages', video: 'messages', title: 'Finally understand the group chat.', text: 'Flick to Explain and Claude reads the conversation and tells you what their last text actually meant.', chips: ['Explain', 'Sum Up Chat'] },
-      { app: 'Replies', icon: 'messages', video: 'funnier', title: 'Rewrite a reply before you send it.', text: 'No highlighting needed. Halo rewrites the message you\'re typing, Funnier, Friendlier, Serious or Flirty.', chips: ['Funnier', 'Friendlier', 'Serious', 'Flirty', 'Shorter'] },
-      { app: 'Cursor', icon: 'cursor', video: 'cursor', title: "Cursor's AI, from its own ring.", text: 'Cursor gets the editor shortcuts plus its chat, edit and agent panels, all one flick away.', chips: ['AI Chat', 'AI Edit', 'Agent', 'Terminal'] },
+    const nav = document.querySelector('.nav')
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 4), { passive: true })
+
+    // Ring carousel. Each ring is a render of Halo's own RingView; the middle one steps through
+    // its slices the way your pointer would.
+    const rings = [
+      { id: 'text', name: 'Text', count: 10, text: 'For highlighted text in any app: rewrites, study notes, flashcards and commit messages.' },
+      { id: 'files', name: 'Files', count: 10, text: 'For files in Finder: convert, compress, copy text, merge PDFs and zip.' },
+      { id: 'everywhere', name: 'Everywhere', count: 8, text: 'When nothing is selected: screenshots, text from the screen, a color picker and more.' },
+      { id: 'vscode', name: 'VS Code', count: 8, text: 'Commands, Go to File, the terminal and formatting, pressed for you.' },
+      { id: 'ghostty', name: 'Ghostty', count: 10, text: 'Claude Code in one flick, plus splits and jumps between prompts.' },
+      { id: 'messages', name: 'Messages', count: 8, text: 'Explain their last text, sum up the chat, or rewrite your reply.' },
     ]
     const stage = document.getElementById('stage')
-    const tabs = document.querySelector('.tabs')
+    const ringChips = document.getElementById('ring-chips')
+    let mid = 0, slice = 0, sliceTimer = 0, stageVisible = false
+
+    const items = rings.map((r, i) => {
+      const el = document.createElement('div')
+      el.className = 'ring'
+      el.innerHTML = `<img src="media/rings/${r.id}-idle.webp" alt="Halo's ${r.name} ring"><div class="label"><h3>${r.name}</h3><p>${r.text}</p></div>`
+      el.addEventListener('click', () => { if (i !== mid) center(i) })
+      stage.append(el)
+      const chip = document.createElement('button')
+      chip.className = 'chip'
+      chip.type = 'button'
+      chip.textContent = r.name
+      chip.addEventListener('click', () => center(i))
+      ringChips.append(chip)
+      return { el, img: el.querySelector('img'), chip }
+    })
+
+    function layout() {
+      const n = rings.length
+      items.forEach(({ el, img }, i) => {
+        let d = (i - mid + n) % n
+        if (d > n / 2) d -= n
+        const a = Math.abs(d)
+        const scale = a === 0 ? 1 : a === 1 ? 0.62 : 0.5
+        el.style.transform = `translateX(calc(var(--step) * ${a > 1 ? d * 0.84 : d})) scale(${scale})`
+        el.style.opacity = a === 0 ? 1 : a === 1 ? 0.92 : a === 2 ? 0.4 : 0
+        el.style.zIndex = 10 - a
+        el.classList.toggle('mid', a === 0)
+        el.classList.toggle('far', a === 2)
+        el.classList.toggle('gone', a > 2)
+        if (a !== 0) img.src = `media/rings/${rings[i].id}-idle.webp`
+      })
+      items.forEach(({ chip }, i) => chip.setAttribute('aria-pressed', String(i === mid)))
+    }
+
+    // Swap to the next lit frame only once it's loaded, so the ring never blinks
+    function lightNext() {
+      clearTimeout(sliceTimer)
+      const r = rings[mid], target = items[mid].img, at = mid
+      const src = `media/rings/${r.id}-${slice % r.count}.webp`
+      const next = new Image()
+      next.onload = () => { if (at === mid) target.src = src }
+      next.src = src
+      slice += 1
+      if (!still && stageVisible) sliceTimer = setTimeout(lightNext, 1300)
+    }
+
+    function center(i) {
+      mid = (i + rings.length) % rings.length
+      slice = 0
+      layout()
+      lightNext()
+    }
+    stage.querySelector('.prev').addEventListener('click', () => center(mid - 1))
+    stage.querySelector('.next').addEventListener('click', () => center(mid + 1))
+    new IntersectionObserver(([e]) => {
+      stageVisible = e.isIntersecting
+      if (stageVisible) lightNext()
+      else clearTimeout(sliceTimer)
+    }).observe(stage)
+    center(0)
+
+    // Rewrite demo: example output for each action
+    const drafts = [
+      ['Original', 'hey so i looked at the numbers and i think we should probly push the launch a week, the onboarding stuff isnt ready and i dont want to rush it'],
+      ['Professional', "I've reviewed the numbers and recommend moving the launch back one week. Onboarding isn't ready yet, and I'd rather not rush it."],
+      ['Fix Grammar', "Hey, so I looked at the numbers, and I think we should probably push the launch a week. The onboarding stuff isn't ready, and I don't want to rush it."],
+      ['Shorter', "Let's push the launch a week. Onboarding isn't ready."],
+      ['Friendlier', "Hey! I went through the numbers and think pushing the launch a week would really help. Onboarding needs a little more time, and I'd love to get it right."],
+    ]
+    const draft = document.getElementById('draft')
+    const tones = document.getElementById('tones')
+    const toneButtons = drafts.map(([name], i) => {
+      const b = document.createElement('button')
+      b.className = 'chip'
+      b.type = 'button'
+      b.textContent = name
+      b.addEventListener('click', () => tone(i))
+      tones.append(b)
+      return b
+    })
+    function tone(i) {
+      toneButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
+      draft.classList.add('out')
+      setTimeout(() => { draft.textContent = drafts[i][1]; draft.classList.remove('out') }, still ? 0 : 200)
+    }
+    tone(1)
+
+    const flash = document.getElementById('flash')
+    flash.addEventListener('click', () => flash.classList.toggle('flipped'))
+
+    // The file flow plays once, when it's on screen
+    const flow = document.getElementById('flow')
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return
+      flow.classList.add('play')
+      o.disconnect()
+    }, { threshold: 0.5 }).observe(flow)
+
+    // App ring shortcuts, as Halo's presets define them
+    const keyRings = {
+      'VS Code': [['Commands', '⇧⌘P'], ['Go to File', '⌘P'], ['Terminal', '⌃`'], ['Sidebar', '⌘B'], ['Format', '⇧⌥F'], ['Comment', '⌘/'], ['Source Control', '⌃⇧G'], ['Find in Files', '⇧⌘F']],
+      Ghostty: [['Claude Code', 'types claude ↩'], ['New Tab', '⌘T'], ['Split Right', '⌘D'], ['Split Down', '⇧⌘D'], ['Zoom Split', '⇧⌘↩'], ['Equalize', '⌃⌘='], ['Prev Prompt', '⌘↑'], ['Next Prompt', '⌘↓']],
+      Zoom: [['Mute', '⇧⌘A'], ['Video', '⇧⌘V'], ['Share', '⇧⌘S'], ['Raise Hand', '⌥Y'], ['Chat', '⇧⌘H'], ['People', '⌘U']],
+    }
+    const keyTabs = document.getElementById('key-tabs')
+    const keys = document.getElementById('keys')
+    const keyButtons = Object.keys(keyRings).map((name) => {
+      const b = document.createElement('button')
+      b.className = 'chip'
+      b.type = 'button'
+      b.role = 'tab'
+      b.textContent = name
+      b.addEventListener('click', () => showKeys(name))
+      keyTabs.append(b)
+      return b
+    })
+    function showKeys(name) {
+      keyButtons.forEach((b) => b.setAttribute('aria-selected', String(b.textContent === name)))
+      keys.innerHTML = keyRings[name].map(([action, combo]) => `<li><span>${action}</span><kbd>${combo}</kbd></li>`).join('')
+    }
+    showKeys('Ghostty')
+
+    // Settings: one pane at a time
+    const panes = [
+      ['Ring Editor', 'Drag a tool onto a ring, swap two slots, or drag one off to remove it.'],
+      ['App Rings', 'Each app gets its own ring. Turn one on or off, edit it, or add any app.'],
+      ['Appearance', 'Pick an accent, light or dark, glass or solid, and watch the ring change.'],
+      ['Size and motion', 'Make the ring and its names bigger, hide names, or turn animations off.'],
+    ]
+    const shots = [...document.querySelectorAll('#shots img')]
+    const shotNote = document.getElementById('shot-note')
+    const paneButtons = panes.map(([name], i) => {
+      const b = document.createElement('button')
+      b.className = 'chip'
+      b.type = 'button'
+      b.role = 'tab'
+      b.textContent = name
+      b.addEventListener('click', () => showPane(i))
+      document.getElementById('pane-tabs').append(b)
+      return b
+    })
+    function showPane(i) {
+      paneButtons.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)))
+      shots.forEach((img, k) => img.classList.toggle('on', k === i))
+      shotNote.textContent = panes[i][1]
+    }
+    showPane(0)
+
+    // The film: one clip per app, each advancing to the next when it ends
+    const slides = [
+      { app: 'Finder', icon: 'finder', video: 'convert', title: 'Convert files without opening an app.', text: 'Select a photo in Finder, flick to Convert and pick a format. Halo only offers formats the file can really become, and saves the copy next to the original.', tags: ['Convert', 'Compress', 'Copy Text', 'Merge PDFs', 'Zip'] },
+      { app: 'VS Code', icon: 'vscode', video: 'vscode', title: "Your editor's shortcuts, at your cursor.", text: "Open the terminal, comment a line, hide the sidebar. Halo presses VS Code's own shortcuts for you, so there's nothing new to learn.", tags: ['Commands', 'Go to File', 'Terminal', 'Comment', 'Format'] },
+      { app: 'Ghostty', icon: 'ghostty', video: 'ghostty', title: 'Claude Code, one flick away.', text: "Ghostty's ring types claude and runs it for you, then splits the pane when you need another shell beside it.", tags: ['Claude Code', 'Split Right', 'Split Down', 'Zoom Split', 'Clear'] },
+      { app: 'Commit messages', icon: 'ghostty', video: 'commit', title: 'A diff becomes a commit message.', text: 'Highlight a diff anywhere and flick to Commit Msg. Claude writes the message, and in a terminal it lands on the clipboard instead, so nothing runs by accident.', tags: ['Commit Msg', 'Explain', 'Better Prompt'] },
+      { app: 'Messages', icon: 'messages', video: 'messages', title: 'Finally understand the group chat.', text: 'Flick to Explain and Claude reads the conversation, then tells you what that last text actually meant.', tags: ['Explain', 'Sum Up Chat'] },
+      { app: 'Replies', icon: 'messages', video: 'funnier', title: 'Rewrite a reply before you send it.', text: "No highlighting needed. Halo rewrites the message you're typing to sound funnier, friendlier, more serious or a little flirty.", tags: ['Funnier', 'Friendlier', 'Serious', 'Flirty', 'Shorter'] },
+      { app: 'Cursor', icon: 'cursor', video: 'cursor', title: "Cursor's AI, from its own ring.", text: "Cursor's ring has the editor shortcuts plus its chat, edit and agent panels, each one flick away.", tags: ['AI Chat', 'AI Edit', 'Agent', 'Terminal'] },
+    ]
+    const film = document.getElementById('film')
+    const filmTabs = document.getElementById('film-tabs')
     const videos = slides.map((s) => {
       const v = document.createElement('video')
       v.muted = true
@@ -393,45 +835,47 @@
       v.poster = `media/${s.video}.jpg`
       v.dataset.src = `media/${s.video}.mp4`
       v.setAttribute('aria-label', s.title)
-      stage.prepend(v)
+      film.prepend(v)
       return v
     })
-    const buttons = slides.map((s, i) => {
+    const tabs = slides.map((s, i) => {
       const b = document.createElement('button')
-      b.className = 'tab glass'
+      b.className = 'chip'
       b.type = 'button'
       b.role = 'tab'
-      b.innerHTML = `<img src="media/app-${s.icon}.png" alt="">${s.app}<i class="bar"></i>`
+      b.innerHTML = `<img src="media/app-${s.icon}.png" alt="">${s.app}<span class="bar"><i></i></span>`
       b.addEventListener('click', () => show(i, true))
-      tabs.append(b)
+      filmTabs.append(b)
       return b
     })
-    let current = -1, visible = false
+    let current = -1, filmVisible = false
 
     function load(v) { if (!v.src) v.src = v.dataset.src }
 
     function show(i, chosen = false) {
       i = (i + slides.length) % slides.length
       if (i !== current) {
-        videos[current]?.pause()
-        videos[current]?.classList.remove('on')
-        buttons[current]?.setAttribute('aria-selected', 'false')
-        if (buttons[current]) buttons[current].querySelector('.bar').style.width = '0'
+        if (current >= 0) {
+          videos[current].pause()
+          videos[current].classList.remove('on')
+          tabs[current].setAttribute('aria-selected', 'false')
+          tabs[current].querySelector('.bar i').style.width = '0'
+        }
         current = i
         const s = slides[i]
         document.getElementById('slide-title').textContent = s.title
         document.getElementById('slide-text').textContent = s.text
-        document.getElementById('slide-chips').innerHTML = s.chips.map((c) => `<span>${c}</span>`).join('')
-        buttons[i].setAttribute('aria-selected', 'true')
-        if (chosen) buttons[i].scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        document.getElementById('slide-tags').innerHTML = s.tags.map((t) => `<span>${t}</span>`).join('')
+        tabs[i].setAttribute('aria-selected', 'true')
+        if (chosen) filmTabs.scrollTo({ left: tabs[i].offsetLeft - 40, behavior: still ? 'auto' : 'smooth' })
       }
       const v = videos[i]
       v.classList.add('on')
       if (v.src) v.currentTime = 0
-      if (visible) wake()
+      if (filmVisible) wake()
     }
 
-    // Only the showing clip and the next one download, and only once the carousel is on screen
+    // Only the showing clip and the next one download, and only once the film is on screen
     function wake() {
       const v = videos[current]
       load(v)
@@ -441,28 +885,22 @@
 
     videos.forEach((v, i) => {
       v.addEventListener('timeupdate', () => {
-        if (i === current && v.duration) buttons[i].querySelector('.bar').style.width = `${(v.currentTime / v.duration) * 100}%`
+        if (i === current && v.duration) tabs[i].querySelector('.bar i').style.width = `${(v.currentTime / v.duration) * 100}%`
       })
       v.addEventListener('ended', () => { if (i === current) show(i + 1) })
     })
-    stage.querySelector('.prev').addEventListener('click', () => show(current - 1, true))
-    stage.querySelector('.next').addEventListener('click', () => show(current + 1, true))
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible) wake()
+    film.querySelector('.prev').addEventListener('click', () => show(current - 1, true))
+    film.querySelector('.next').addEventListener('click', () => show(current + 1, true))
+    new IntersectionObserver(([e]) => {
+      filmVisible = e.isIntersecting
+      if (filmVisible) wake()
       else videos[current].pause()
-    }, { threshold: 0.35 }).observe(stage)
+    }, { threshold: 0.35 }).observe(film)
     if (still) videos.forEach((v) => { v.controls = true })
     show(0)
 
-    // Glass catches the light where the pointer is
-    document.addEventListener('pointermove', (e) => {
-      const g = e.target.closest?.('.glass')
-      if (!g) return
-      const r = g.getBoundingClientRect()
-      g.style.setProperty('--mx', `${e.clientX - r.left}px`)
-      g.style.setProperty('--my', `${e.clientY - r.top}px`)
-    })
+    // Links elsewhere on the page can open the film on a particular clip
+    document.querySelectorAll('[data-slide]').forEach((a) => a.addEventListener('click', () => show(Number(a.dataset.slide), true)))
   </script>
 </body>
 </html>
