@@ -6,9 +6,8 @@
 
 Hold **⌥ Space** anywhere, flick toward an action and let go. Halo opens a ring of
 actions at your cursor that fits whatever you're pointing at: Claude rewrites for
-highlighted text, Filee-style conversions for files in Finder, and a ring of shortcuts
-for the app you're in. Claude actions run on your Claude subscription, so there's no
-API bill.
+highlighted text, conversions for files in Finder, and a ring of shortcuts for the app
+you're in. Claude actions run on your Claude subscription, so there's no API bill.
 
 ![The Text ring, the Convert sub-ring for a photo, and the Ghostty ring](docs/rings.png)
 
@@ -29,7 +28,7 @@ API bill.
   straight into Anki) from highlighted text or lecture PDFs
 - **Developer tools.** Commit messages from a diff, code review, Copy for AI (files as
   fenced Markdown), Open in Cursor or VS Code, JSON, Base64 and URL tools
-- **Filee-style conversions.** Convert ▸ offers only the formats a file can become:
+- **Conversions that fit the file.** Convert ▸ offers only the formats a file can become:
   images, PDFs, Word/RTF/HTML/ODT, audio and video, all with macOS's built-in converters.
   Plus compress, resize, rotate, background removal, OCR, merge and split
 - **Messages ring.** Explain their last text, sum up the chat, or rewrite the message you're
@@ -40,7 +39,8 @@ API bill.
   slots, drag them off to remove
 - **Custom actions.** Claude prompts, recorded keyboard shortcuts, links, macOS Shortcuts,
   shell commands that get the selection, and apps
-- **Labels always fit.** The ring sizes itself so every name has room
+- **A ring you read at a glance.** Each slice gets its own colour and icon tile, and the
+  ring sizes itself so every name has room
 - **In-app Guide** with a setup checklist that ticks itself off
 
 ![The Ring Editor: a ring you drop tools onto, next to the searchable library](docs/ring-editor.jpg)

@@ -42,7 +42,7 @@ struct GeneralPane: View {
 
             Card(title: "Smarts") {
                 ToggleRow(symbol: "square.grid.2x2.fill", tint: .cyan, title: "App rings",
-                          detail: "Switch to an app's own ring, like VS Code or GitHub, when nothing is selected.",
+                          detail: "Switch to an app's own ring, like VS Code or Ghostty, when nothing is selected.",
                           isOn: behavior.appRings)
                 Divided()
                 ToggleRow(symbol: "doc.on.clipboard", tint: .teal, title: "Read selections by copying",
